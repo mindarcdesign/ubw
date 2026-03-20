@@ -1,0 +1,2802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UBW - UX Audit Report - MindArc Styled</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Roboto:wght@300;400;500;700&family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f2f4ef;
+            --ink: #101214;
+            --ink-soft: #425043;
+            --surface: #ffffff;
+            --surface-alt: #eef2e6;
+            --border: rgba(16, 18, 20, 0.08);
+            --brand-green: #899b30;
+            --brand-green-deep: #3a4b24;
+            --brand-green-soft: #dce4b8;
+            --brand-shadow: 0 18px 40px rgba(16, 18, 20, 0.08);
+            --radius-lg: 22px;
+            --radius-md: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at top right, rgba(137, 155, 48, 0.18), transparent 26%),
+                linear-gradient(180deg, #f6f8f3 0%, #f1f3ed 100%);
+            font-size: 14px;
+        }
+
+        header {
+            background:
+                radial-gradient(circle at top left, rgba(137, 155, 48, 0.18), transparent 26%),
+                linear-gradient(135deg, #111315 0%, #182017 55%, #223017 100%);
+            color: #fff;
+            padding: 56px 0 42px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: "";
+            position: absolute;
+            inset: auto 0 0 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .header-left h1 {
+            font-family: 'Roboto', sans-serif;
+            font-size: 2.4rem;
+            font-weight: 300;
+            letter-spacing: -0.03em;
+            margin-bottom: 10px;
+            line-height: 1.05;
+        }
+
+        .header-left p {
+            font-family: 'Ubuntu Mono', monospace;
+            font-size: 0.95rem;
+            opacity: 0.86;
+            color: rgba(255,255,255,0.82);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .header-right img {
+            height: 42px;
+            opacity: 0.95;
+        }
+
+        .nav-tabs {
+            background: rgba(255, 255, 255, 0.9);
+            border-bottom: 1px solid rgba(16, 18, 20, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(14px);
+        }
+
+        .nav-tabs-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+        }
+
+        .tab {
+            padding: 18px 24px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #59635b;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .tab:hover {
+            color: var(--brand-green-deep);
+            background: rgba(137, 155, 48, 0.08);
+        }
+
+        .tab.active {
+            color: var(--brand-green-deep);
+            border-bottom-color: var(--brand-green);
+        }
+
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .section-header {
+            margin-bottom: 32px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .section-header h2 {
+            font-family: 'Roboto', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: var(--ink);
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+
+        .section-header p {
+            color: #566257;
+            font-size: 0.92rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        .badge {
+            font-family: 'Ubuntu Mono', monospace;
+            border-radius: 999px;
+            padding: 6px 12px;
+            letter-spacing: 0.06em;
+        }
+
+        .badge-critical { background: rgba(163, 58, 45, 0.12); color: #a33a2d; }
+        .badge-warning { background: rgba(137, 155, 48, 0.16); color: #3a4b24; }
+        .badge-caution { background: rgba(58, 75, 36, 0.12); color: #3a4b24; }
+        .badge-good { background: rgba(137, 155, 48, 0.14); color: #496028; }
+        .badge-neutral { background: rgba(16, 18, 20, 0.06); color: #546156; }
+
+        .overview-section {
+            background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(246,248,243,0.98));
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            margin-bottom: 32px;
+            box-shadow: var(--brand-shadow);
+        }
+
+        .overview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 24px;
+            gap: 24px;
+        }
+
+        .overview-header h3 {
+            font-family: 'Roboto', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 6px;
+            letter-spacing: -0.02em;
+        }
+
+        .overview-score {
+            text-align: right;
+            min-width: 130px;
+        }
+
+        .score-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--brand-green-deep);
+        }
+
+        .score-label {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .overview-description {
+            color: #3f4d42;
+            line-height: 1.8;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(16, 18, 20, 0.04);
+        }
+
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 4px;
+        }
+
+        .stat-value.critical { color: #a33a2d; }
+        .stat-value.warning { color: var(--brand-green-deep); }
+        .stat-value.success { color: #496028; }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .benchmark-box {
+            background: linear-gradient(135deg, rgba(137, 155, 48, 0.12), rgba(58, 75, 36, 0.08));
+            border: 1px solid rgba(58, 75, 36, 0.14);
+            border-radius: var(--radius-lg);
+            padding: 24px 32px;
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .benchmark-stat {
+            text-align: center;
+            min-width: 130px;
+        }
+
+        .benchmark-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--brand-green-deep);
+        }
+
+        .benchmark-label {
+            font-size: 0.8rem;
+            color: #425043;
+        }
+
+        .benchmark-text h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--ink);
+            margin-bottom: 6px;
+        }
+
+        .benchmark-text p {
+            color: #4f5c51;
+            font-size: 0.9rem;
+        }
+
+        .performance-section {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 32px;
+        }
+
+        .performance-section h3 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .perf-scale {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 0 8px 220px;
+            font-size: 0.7rem;
+            color: #999;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .perf-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .perf-label {
+            width: 200px;
+            flex-shrink: 0;
+            padding-right: 20px;
+        }
+
+        .perf-label .name {
+            font-weight: 500;
+            color: #1a1a2e;
+            font-size: 0.9rem;
+        }
+
+        .perf-label .meta {
+            font-size: 0.75rem;
+            color: #999;
+        }
+
+        .perf-bar-container {
+            flex: 1;
+            height: 24px;
+            background: linear-gradient(to right,
+                #ef4444 0%, #ef4444 20%,
+                #f97316 20%, #f97316 40%,
+                #eab308 40%, #eab308 60%,
+                #9ca3af 60%, #9ca3af 80%,
+                #22c55e 80%, #22c55e 100%
+            );
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .perf-bar-fill {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            background: rgba(26, 26, 46, 0.2);
+            border-right: 3px solid #1a1a2e;
+        }
+
+        .perf-score {
+            width: 58px;
+            text-align: right;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #1a1a2e;
+            margin-left: 12px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .summary-card {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 24px;
+        }
+
+        .summary-card h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .icon {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .icon.red { background: #dc2626; }
+        .icon.yellow { background: #d97706; }
+        .icon.green { background: #16a34a; }
+
+        .summary-card ul {
+            list-style: none;
+        }
+
+        .summary-card li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 0.875rem;
+            color: #444;
+        }
+
+        .summary-card li:last-child {
+            border-bottom: none;
+        }
+
+        .summary-card li strong {
+            color: #1a1a2e;
+        }
+
+        .filters-bar {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin-bottom: 24px;
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-group label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #666;
+        }
+
+        .filter-group select {
+            padding: 8px 12px;
+            border: 1px solid #d0d0d0;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            background: #fff;
+            min-width: 160px;
+        }
+
+        .table-wrapper {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .table-scroll {
+            max-height: 740px;
+            overflow-y: auto;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.875rem;
+        }
+
+        .data-table thead {
+            background: #1a1a2e;
+            color: #fff;
+            position: sticky;
+            top: 0;
+        }
+
+        .data-table th {
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 500;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .data-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #e8e8e8;
+            vertical-align: top;
+        }
+
+        .data-table tbody tr:hover {
+            background: #fafafa;
+        }
+
+        .title-main {
+            font-weight: 500;
+            color: #1a1a2e;
+            margin-bottom: 4px;
+        }
+
+        .title-note {
+            font-size: 0.82rem;
+            color: #888;
+        }
+
+        .impact-high { color: #dc2626; font-weight: 600; }
+        .impact-medium { color: #d97706; font-weight: 600; }
+        .impact-structural { color: #2563eb; font-weight: 600; }
+
+        .kpi-tag {
+            display: inline-block;
+            padding: 2px 8px;
+            background: #e0f2fe;
+            color: #0369a1;
+            border-radius: 3px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-right: 6px;
+            margin-bottom: 6px;
+        }
+
+        .section-block {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .section-block-header {
+            background: #f8f9fa;
+            padding: 20px 24px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .section-block-header h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+
+        .section-block-stats {
+            display: flex;
+            gap: 24px;
+        }
+
+        .section-block-stat {
+            text-align: center;
+        }
+
+        .section-block-stat .value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+
+        .section-block-stat .label {
+            font-size: 0.7rem;
+            color: #888;
+            text-transform: uppercase;
+        }
+
+        .section-block-content {
+            padding: 24px;
+        }
+
+        .violation-item {
+            padding: 16px;
+            background: #fff;
+            border: 1px solid #e8e8e8;
+            border-left: 3px solid #dc2626;
+            border-radius: 0 6px 6px 0;
+            margin-bottom: 12px;
+        }
+
+        .violation-item.medium {
+            border-left-color: #d97706;
+        }
+
+        .violation-item.structural {
+            border-left-color: #2563eb;
+        }
+
+        .violation-title {
+            font-weight: 500;
+            color: #1a1a2e;
+            font-size: 0.92rem;
+            margin-bottom: 6px;
+        }
+
+        .violation-note {
+            color: #666;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
+        .violation-meta {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .quick-win-card {
+            background: #fff;
+            border: 1px solid #d1fae5;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 16px;
+        }
+
+        .quick-win-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+
+        .quick-win-header h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+
+        .quick-win-effort {
+            padding: 4px 10px;
+            background: #f0fdf4;
+            color: #16a34a;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .quick-win-body p {
+            margin-bottom: 10px;
+            color: #444;
+            font-size: 0.875rem;
+        }
+
+        .quick-win-impact {
+            color: #059669;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .info-box {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-top: 32px;
+        }
+
+        .info-box h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #92400e;
+            margin-bottom: 12px;
+        }
+
+        .info-box ul {
+            list-style: none;
+        }
+
+        .info-box li {
+            padding: 6px 0;
+            color: #78350f;
+            font-size: 0.875rem;
+        }
+
+        .methodology-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 32px;
+        }
+
+        .methodology-box h4 {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: #1d4ed8;
+            margin-bottom: 12px;
+        }
+
+        .methodology-box p,
+        .methodology-box li {
+            color: #1e3a8a;
+            font-size: 0.875rem;
+        }
+
+        .methodology-box ul {
+            margin-left: 18px;
+        }
+
+        .spotlight-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .spotlight-card {
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .spotlight-card h4 {
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .spotlight-card .big {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 4px;
+        }
+
+        .spotlight-card p {
+            color: #64748b;
+            font-size: 0.84rem;
+            line-height: 1.6;
+        }
+
+        .cluster-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .cluster-card {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 24px;
+        }
+
+        .cluster-card h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 14px;
+        }
+
+        .cluster-card ul {
+            list-style: none;
+        }
+
+        .cluster-card li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f1f5f9;
+            color: #475569;
+            font-size: 0.875rem;
+        }
+
+        .cluster-card li:last-child {
+            border-bottom: none;
+        }
+
+        .cluster-card li strong {
+            color: #1a1a2e;
+        }
+
+        .benchmark-table td ul,
+        .comparison-table td ul {
+            margin-left: 18px;
+        }
+
+        .maturity-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .maturity-card {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 24px;
+        }
+
+        .maturity-card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 12px;
+        }
+
+        .maturity-row {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 2fr;
+            gap: 16px;
+            align-items: start;
+            padding: 12px 0;
+            border-top: 1px solid #edf2f7;
+        }
+
+        .maturity-row:first-of-type {
+            border-top: none;
+            padding-top: 0;
+        }
+
+        .maturity-name {
+            font-weight: 500;
+            color: #1a1a2e;
+        }
+
+        .maturity-score {
+            font-weight: 700;
+            color: #d97706;
+        }
+
+        .maturity-note {
+            color: #64748b;
+            font-size: 0.84rem;
+        }
+
+        .benchmark-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 32px;
+        }
+
+        .benchmark-table th,
+        .benchmark-table td {
+            padding: 16px;
+            border-bottom: 1px solid #e8e8e8;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .benchmark-table thead {
+            background: #1a1a2e;
+            color: #fff;
+        }
+
+        .benchmark-table th {
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .benchmark-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .option-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .option-card {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 24px;
+        }
+
+        .option-card.recommended {
+            border-color: #fed7aa;
+            box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.12);
+        }
+
+        .option-card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+        }
+
+        .option-meta {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .option-card p {
+            color: #444;
+            margin-bottom: 14px;
+        }
+
+        .option-card ul {
+            margin-left: 18px;
+            color: #444;
+            margin-bottom: 16px;
+        }
+
+        .option-card li {
+            margin-bottom: 8px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 32px;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #e8e8e8;
+            vertical-align: top;
+            text-align: left;
+        }
+
+        .comparison-table thead {
+            background: #1a1a2e;
+            color: #fff;
+        }
+
+        .comparison-table th {
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .comparison-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* MindArc brand overrides */
+        .performance-section,
+        .summary-card,
+        .section-block,
+        .quick-win-card,
+        .option-card,
+        .table-wrapper,
+        .info-box,
+        .benchmark-table,
+        .comparison-table,
+        .methodology-box,
+        .cluster-card,
+        .maturity-card,
+        .spotlight-card {
+            border-radius: var(--radius-lg);
+            border-color: var(--border);
+            box-shadow: 0 14px 32px rgba(16, 18, 20, 0.05);
+        }
+
+        .performance-section,
+        .summary-card,
+        .section-block,
+        .quick-win-card,
+        .option-card,
+        .table-wrapper,
+        .benchmark-table,
+        .comparison-table,
+        .maturity-card,
+        .cluster-card,
+        .spotlight-card {
+            background: var(--surface);
+        }
+
+        .performance-section {
+            padding: 28px;
+        }
+
+        .performance-section h3,
+        .summary-card h4,
+        .quick-win-header h4,
+        .section-block-header h3,
+        .info-box h4,
+        .option-card h3,
+        .benchmark-text h4,
+        .benchmark-table th,
+        .comparison-table th,
+        .maturity-card h3,
+        .cluster-card h4 {
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .performance-section h3,
+        .summary-card h4,
+        .quick-win-header h4,
+        .section-block-header h3,
+        .info-box h4,
+        .option-card h3,
+        .maturity-card h3,
+        .cluster-card h4,
+        .benchmark-text h4 {
+            letter-spacing: -0.02em;
+            color: var(--ink);
+        }
+
+        .perf-scale,
+        .score-label,
+        .stat-label,
+        .benchmark-label,
+        .perf-label .meta,
+        .perf-score,
+        .kpi-tag,
+        .quick-win-effort,
+        .header-left p {
+            font-family: 'Ubuntu Mono', monospace;
+        }
+
+        .perf-bar-container {
+            background: linear-gradient(to right,
+                #dde6c2 0%, #dde6c2 20%,
+                #c3d08d 20%, #c3d08d 40%,
+                #aebd68 40%, #aebd68 60%,
+                #879d3a 60%, #879d3a 80%,
+                #3a4b24 80%, #3a4b24 100%
+            );
+            border-radius: 999px;
+        }
+
+        .perf-bar-fill {
+            background: rgba(255, 255, 255, 0.18);
+            border-right: 3px solid #111315;
+            border-radius: 999px;
+        }
+
+        .perf-label .name,
+        .title-main,
+        .violation-title,
+        .maturity-name,
+        .section-block-stat .value,
+        .summary-card li strong,
+        .cluster-card li strong {
+            color: var(--ink);
+        }
+
+        .summary-card li,
+        .quick-win-body p,
+        .title-note,
+        .violation-note,
+        .option-card p,
+        .option-card li,
+        .benchmark-text p,
+        .maturity-note,
+        .cluster-card li,
+        .spotlight-card p,
+        .methodology-box p,
+        .methodology-box li,
+        .info-box li {
+            color: #566257;
+        }
+
+        .summary-card li,
+        .cluster-card li {
+            border-bottom-color: rgba(16, 18, 20, 0.06);
+        }
+
+        .data-table thead,
+        .benchmark-table thead,
+        .comparison-table thead {
+            background: linear-gradient(135deg, #151816, #27321c 55%, #3a4b24 100%);
+        }
+
+        .data-table tbody tr:nth-child(even) {
+            background: rgba(137, 155, 48, 0.03);
+        }
+
+        .data-table tbody tr:hover {
+            background: rgba(137, 155, 48, 0.08);
+        }
+
+        .filters-bar,
+        .section-block-header {
+            background: linear-gradient(180deg, rgba(246,248,243,1), rgba(238,242,230,1));
+            border-color: var(--border);
+        }
+
+        .filter-group label {
+            color: #4c5a4f;
+        }
+
+        .filter-group select {
+            border-radius: 14px;
+            border-color: rgba(16, 18, 20, 0.12);
+            font-family: 'Poppins', sans-serif;
+            background: rgba(255,255,255,0.94);
+        }
+
+        .impact-high { color: #8f3428; font-weight: 600; }
+        .impact-medium { color: #556d27; font-weight: 600; }
+        .impact-structural { color: #3a4b24; font-weight: 600; }
+
+        .kpi-tag {
+            background: rgba(137, 155, 48, 0.12);
+            color: var(--brand-green-deep);
+            border-radius: 999px;
+            padding: 4px 10px;
+        }
+
+        .violation-item {
+            border-radius: 16px;
+            border-left-width: 1px;
+            border-left-color: var(--border);
+            background: linear-gradient(180deg, rgba(255,255,255,1), rgba(248,250,245,1));
+        }
+
+        .violation-item.medium {
+            border-left-color: var(--border);
+        }
+
+        .violation-item.structural {
+            border-left-color: var(--border);
+        }
+
+        .spotlight-card {
+            background: linear-gradient(180deg, rgba(255,255,255,1), rgba(247,249,244,1));
+        }
+
+        .spotlight-card h4 {
+            font-family: 'Ubuntu Mono', monospace;
+            color: var(--brand-green-deep);
+        }
+
+        .spotlight-card .big,
+        .benchmark-value,
+        .score-value,
+        .maturity-score {
+            color: var(--brand-green-deep);
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .methodology-box {
+            background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(236,242,230,0.96));
+            border-color: rgba(58, 75, 36, 0.14);
+        }
+
+        .methodology-box h4 {
+            color: var(--brand-green-deep);
+            font-family: 'Roboto', sans-serif;
+            font-weight: 500;
+        }
+
+        .option-card.recommended {
+            border-color: rgba(137, 155, 48, 0.36);
+            box-shadow: 0 0 0 3px rgba(137, 155, 48, 0.12), 0 18px 36px rgba(16, 18, 20, 0.06);
+        }
+
+        .quick-win-card {
+            border-color: rgba(137, 155, 48, 0.24);
+        }
+
+        .quick-win-effort {
+            background: rgba(137, 155, 48, 0.14);
+            color: var(--brand-green-deep);
+            border-radius: 999px;
+        }
+
+        .quick-win-impact {
+            color: var(--brand-green-deep);
+        }
+
+        .info-box {
+            background: linear-gradient(180deg, rgba(236,242,230,0.9), rgba(255,255,255,0.98));
+            border-color: rgba(58, 75, 36, 0.16);
+        }
+
+        .info-box h4 {
+            color: var(--brand-green-deep);
+        }
+
+        .icon.red { background: #8f3428; }
+        .icon.yellow { background: var(--brand-green); }
+        .icon.green { background: var(--brand-green-deep); }
+
+        @media (max-width: 1024px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .option-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .spotlight-grid,
+            .cluster-grid,
+            .maturity-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .header-content,
+            .overview-header,
+            .benchmark-box,
+            .section-block-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .header-right {
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                padding: 24px 16px;
+            }
+
+            .header-content,
+            .nav-tabs-inner {
+                padding: 0 16px;
+            }
+
+            .nav-tabs-inner {
+                overflow-x: auto;
+            }
+
+            .perf-label {
+                width: 140px;
+            }
+
+            .perf-scale {
+                padding-left: 160px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .maturity-row {
+                grid-template-columns: 1fr;
+                gap: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="header-left">
+                <h1>UBW — UX Audit Report</h1>
+                <p>Benchmark-Led Review • March 2026</p>
+            </div>
+            <div class="header-right">
+                <img src="./Selfie Leslie - UX Health Check Report_files/MindArc_Favicon_White.png" alt="MindArc">
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav-tabs">
+        <div class="nav-tabs-inner">
+            <button class="tab active" data-tab="summary">Summary</button>
+            <button class="tab" data-tab="violations">All Findings</button>
+            <button class="tab" data-tab="sections">By Section</button>
+            <button class="tab" data-tab="benchmarking">Benchmarking</button>
+            <button class="tab" data-tab="maturity">UX Maturity</button>
+            <button class="tab" data-tab="pathways">Ways Forward</button>
+            <button class="tab" data-tab="quick-wins">Quick Wins</button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div id="summary" class="tab-content active">
+            <div class="overview-section">
+                <div class="overview-header">
+                    <div>
+                        <h3>Overall Site Effectiveness</h3>
+                        <span class="badge badge-warning">Retheme Favoured</span>
+                    </div>
+                    <div class="overview-score">
+                        <div class="score-value">4.8</div>
+                        <div class="score-label">out of 10</div>
+                    </div>
+                </div>
+                <p class="overview-description">
+                    The current UBW website presents a premium-looking shell, with clear opportunities to improve clarity, hierarchy, navigation flow, and conversion direction. When assessed against the benchmark principles captured in the UX knowledge base and against the inspiration set supplied by the client, the experience appears less scannable, less persuasive, and less effective as a decision-making tool than it could be for potential partners, stakeholders, businesses, government audiences, and future clients. Client feedback also confirms deeper structural issues: the current site is visually challenging to navigate, demanding to manage in the CMS, and difficult to update without technical skill. Taken together, those issues support a retheme more strongly than a front-end refresh alone.
+                </p>
+            </div>
+
+            <div class="methodology-box">
+                <h4>Audit Scope</h4>
+                <ul>
+                    <li>This audit considers the current UBW website experience, the inspiration and competitor set provided, the stated priority audience, the primary conversion goal, direct client feedback on the current platform, and the internal UX knowledge base built from NN/g best-practice sources.</li>
+                    <li>As no analytics, CMS architecture documentation, or internal content model were provided at this stage, this report focuses on observed experience, structure, usability, hierarchy, and conversion behaviour rather than traffic or funnel performance.</li>
+                </ul>
+            </div>
+
+            <div class="benchmark-box">
+                <div class="benchmark-stat">
+                    <div class="benchmark-value">Gap</div>
+                    <div class="benchmark-label">Reference Set</div>
+                </div>
+                <div class="benchmark-text">
+                    <h4>Benchmark Read</h4>
+                    <p>Compared with sites such as Calida, Unita, SHAPE, Intermain, Morphos, and Diamond Building Group, UBW is currently less effective at surfacing proof, guiding users by sector or service, structuring page hierarchy, and converting project interest into enquiry momentum. The UX benchmark library reinforces the same pattern: the site is not failing because it lacks material, but because the information, actions, and proof points are not packaged with enough clarity or consistency.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value critical">18</div>
+                    <div class="stat-label">Headline Findings</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value critical">40</div>
+                    <div class="stat-label">Supporting Observations</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value warning">9</div>
+                    <div class="stat-label">System Areas Below Target</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value success">6</div>
+                    <div class="stat-label">Immediate Priority Actions</div>
+                </div>
+            </div>
+
+            <div class="spotlight-grid">
+                <div class="spotlight-card">
+                    <h4>Primary Friction</h4>
+                    <div class="big">Hierarchy</div>
+                    <p>The site frequently looks premium before it feels easy to read, parse, or act on.</p>
+                </div>
+                <div class="spotlight-card">
+                    <h4>Conversion Drag</h4>
+                    <div class="big">Booking Flow</div>
+                    <p>Enquiry pathways exist, but they are not consistently elevated at moments of interest.</p>
+                </div>
+                <div class="spotlight-card">
+                    <h4>Proof Gap</h4>
+                    <div class="big">Project Packaging</div>
+                    <p>Strong work is visible, but the site underuses proof structure and decision support.</p>
+                </div>
+                <div class="spotlight-card">
+                    <h4>Internal Risk</h4>
+                    <div class="big">CMS Friction</div>
+                    <p>Client feedback indicates the platform is difficult to update, which can affect long-term site quality.</p>
+                </div>
+            </div>
+
+            <div class="performance-section">
+                <h3>Scorecard</h3>
+                <div class="perf-scale">
+                    <span>Poor</span>
+                    <span>Weak</span>
+                    <span>Fair</span>
+                    <span>Good</span>
+                    <span>Strong</span>
+                </div>
+
+                <div class="perf-row">
+                    <div class="perf-label">
+                        <div class="name">Visual Design</div>
+                        <div class="meta">Premium look, lighter information emphasis</div>
+                    </div>
+                    <div class="perf-bar-container"><div class="perf-bar-fill" style="width: 52%;"></div></div>
+                    <div class="perf-score">5.2</div>
+                </div>
+
+                <div class="perf-row">
+                    <div class="perf-label">
+                        <div class="name">UX & IA</div>
+                        <div class="meta">Dense and hard to scan</div>
+                    </div>
+                    <div class="perf-bar-container"><div class="perf-bar-fill" style="width: 46%;"></div></div>
+                    <div class="perf-score">4.6</div>
+                </div>
+
+                <div class="perf-row">
+                    <div class="perf-label">
+                        <div class="name">Copy & Readability</div>
+                        <div class="meta">Supportive copy, lighter UX hierarchy</div>
+                    </div>
+                    <div class="perf-bar-container"><div class="perf-bar-fill" style="width: 50%;"></div></div>
+                    <div class="perf-score">5.0</div>
+                </div>
+
+                <div class="perf-row">
+                    <div class="perf-label">
+                        <div class="name">Projects & Proof</div>
+                        <div class="meta">Good imagery, less developed proof structure</div>
+                    </div>
+                    <div class="perf-bar-container"><div class="perf-bar-fill" style="width: 56%;"></div></div>
+                    <div class="perf-score">5.6</div>
+                </div>
+
+                <div class="perf-row">
+                    <div class="perf-label">
+                        <div class="name">Conversion & CTA</div>
+                        <div class="meta">Low booking momentum</div>
+                    </div>
+                    <div class="perf-bar-container"><div class="perf-bar-fill" style="width: 42%;"></div></div>
+                    <div class="perf-score">4.2</div>
+                </div>
+
+                <div class="perf-row">
+                    <div class="perf-label">
+                        <div class="name">Trust & Credibility</div>
+                        <div class="meta">Visible, not maximised</div>
+                    </div>
+                    <div class="perf-bar-container"><div class="perf-bar-fill" style="width: 53%;"></div></div>
+                    <div class="perf-score">5.3</div>
+                </div>
+
+                <div class="perf-row">
+                    <div class="perf-label">
+                        <div class="name">Mobile Experience</div>
+                        <div class="meta">Consistent but dense</div>
+                    </div>
+                    <div class="perf-bar-container"><div class="perf-bar-fill" style="width: 50%;"></div></div>
+                    <div class="perf-score">5.0</div>
+                </div>
+
+                <div class="perf-row">
+                    <div class="perf-label">
+                        <div class="name">CMS Maintainability</div>
+                        <div class="meta">Client-reported pain point</div>
+                    </div>
+                    <div class="perf-bar-container"><div class="perf-bar-fill" style="width: 32%;"></div></div>
+                    <div class="perf-score">3.2</div>
+                </div>
+            </div>
+
+            <div class="cards-grid">
+                <div class="summary-card">
+                    <h4><span class="icon red"></span>Key Risks</h4>
+                    <ul>
+                        <li><strong>Clarity opportunity:</strong> the site often looks polished before it feels fully understandable.</li>
+                        <li><strong>Proof opportunity:</strong> projects show work, but could package evidence and outcomes more clearly.</li>
+                        <li><strong>Conversion opportunity:</strong> booking and enquiry pathways are present but could be guided more actively.</li>
+                        <li><strong>Management opportunity:</strong> client feedback indicates the CMS is difficult to update and maintain efficiently.</li>
+                    </ul>
+                </div>
+
+                <div class="summary-card">
+                    <h4><span class="icon yellow"></span>Strategic Read</h4>
+                    <ul>
+                        <li><strong>Audience:</strong> the site needs to work for potential partners, clients, government, internal stakeholders, and broader industry viewers.</li>
+                        <li><strong>Primary goal:</strong> excite and inspire while driving bookings and buy-in.</li>
+                        <li><strong>Current state:</strong> the experience is more brochure-like than decision-supportive, with visual polish sometimes carrying more weight than directional cues.</li>
+                        <li><strong>Highest leverage:</strong> stronger hierarchy, clearer pathways, better proof packaging, easier authoring, and more consistent conversion cues.</li>
+                    </ul>
+                </div>
+
+                <div class="summary-card">
+                    <h4><span class="icon green"></span>What Is Working</h4>
+                    <ul>
+                        <li><strong>Visual consistency:</strong> the UI maintains a cohesive black, white, and orange palette.</li>
+                        <li><strong>Project imagery:</strong> supplied visuals communicate scale and professionalism well.</li>
+                        <li><strong>Breadth of information:</strong> services, sectors, projects, community, and HSEQ material are all present.</li>
+                        <li><strong>Baseline credibility:</strong> the site has enough material to become persuasive with better structure and stronger system rules.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="cluster-grid">
+                <div class="cluster-card">
+                    <h4>Issue Clusters</h4>
+                    <ul>
+                        <li><strong>Visual hierarchy:</strong> inconsistent emphasis between headings, supporting text, cards, and CTAs.</li>
+                        <li><strong>Information architecture:</strong> users are offered depth, but prioritisation can be clearer.</li>
+                        <li><strong>Project experience:</strong> project pages inform well, but could convert and reassure more effectively.</li>
+                        <li><strong>Mobile density:</strong> key journeys carry too much desktop-like weight onto smaller screens.</li>
+                        <li><strong>Template strain:</strong> editorial and service templates do not appear to support low-friction upkeep.</li>
+                    </ul>
+                </div>
+                <div class="cluster-card">
+                    <h4>What A Better Future State Should Feel Like</h4>
+                    <ul>
+                        <li><strong>Faster to scan:</strong> stronger section framing, clearer emphasis, fewer visual collisions.</li>
+                        <li><strong>More persuasive:</strong> proof, trust, and conversion cues surfaced at the right moments.</li>
+                        <li><strong>More guided:</strong> navigation, project discovery, and next steps are easier to follow.</li>
+                        <li><strong>Easier to run:</strong> internal teams can update the site without template anxiety or technical dependency.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h4>Strategic Direction</h4>
+                <ul>
+                    <li><strong>Move from:</strong> a visually premium brochure that requires effort to interpret and effort to maintain.</li>
+                    <li><strong>Move to:</strong> a clearer, more persuasive experience that makes capability, proof, and next steps obvious while simplifying authoring.</li>
+                    <li><strong>Design principle:</strong> each major page should help a stakeholder understand what UBW does, why it matters, and what to do next within one scroll.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="violations" class="tab-content">
+            <div class="section-header">
+                <h2>All Findings</h2>
+                <p>Findings informed by the current site experience, benchmark sites, and client feedback.</p>
+            </div>
+
+            <div class="filters-bar">
+                <div class="filter-group">
+                    <label for="filter-priority">Priority</label>
+                    <select id="filter-priority">
+                        <option value="all">All</option>
+                        <option value="high">High</option>
+                        <option value="medium">Medium</option>
+                        <option value="structural">Structural</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-section">Section</label>
+                    <select id="filter-section">
+                        <option value="all">All Sections</option>
+                        <option value="global">Global</option>
+                        <option value="homepage">Homepage</option>
+                        <option value="services">Services</option>
+                        <option value="projects">Projects</option>
+                        <option value="trust">Trust & Credibility</option>
+                        <option value="lead">Lead Generation</option>
+                        <option value="mobile">Mobile</option>
+                        <option value="footer">Footer</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <div class="table-scroll">
+                    <table class="data-table" id="findings-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Finding</th>
+                                <th>Section</th>
+                                <th>Priority</th>
+                                <th>Why It Matters</th>
+                                <th>Recommendation</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr data-priority="high" data-section="global">
+                                <td>UBW-01</td>
+                                <td>
+                                    <div class="title-main">Weak text hierarchy across the site</div>
+                                    <div class="title-note">Headlines, section titles, supporting text, and CTAs often sit too close together visually.</div>
+                                </td>
+                                <td>Global</td>
+                                <td class="impact-high">High</td>
+                                <td>Users need to work too hard to understand importance, sequence, and page structure.</td>
+                                <td>Introduce a more deliberate type scale, spacing rhythm, and CTA contrast system.</td>
+                            </tr>
+                            <tr data-priority="structural" data-section="global">
+                                <td>UBW-02</td>
+                                <td>
+                                    <div class="title-main">The current CMS experience appears demanding to maintain</div>
+                                    <div class="title-note">Client feedback states the design makes templates hard to manage without technical skill.</div>
+                                </td>
+                                <td>Global</td>
+                                <td class="impact-structural">Structural</td>
+                                <td>Content freshness, publishing confidence, and long-term governance are likely being constrained by a more complex authoring model than the client needs.</td>
+                                <td>Rebuild templates around simpler modules, clearer layout rules, and lower-complexity page management.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="global">
+                                <td>UBW-03</td>
+                                <td>
+                                    <div class="title-main">Navigation is broad but visually dense</div>
+                                    <div class="title-note">Services, sectors, and supporting links compete for attention on both desktop and mobile.</div>
+                                </td>
+                                <td>Global</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>Dense menus slow scanning and make primary journeys less obvious.</td>
+                                <td>Separate primary navigation from secondary depth and collapse lower-priority lists.</td>
+                            </tr>
+                            <tr data-priority="high" data-section="homepage">
+                                <td>UBW-04</td>
+                                <td>
+                                    <div class="title-main">Homepage hero does not clearly differentiate UBW</div>
+                                    <div class="title-note">Imagery is strong, but the top-of-page message does not quickly explain who UBW is for and why it stands apart.</div>
+                                </td>
+                                <td>Homepage</td>
+                                <td class="impact-high">High</td>
+                                <td>The first viewport should create buy-in, not just atmosphere.</td>
+                                <td>Sharpen the value proposition and connect it to a clear next step.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="homepage">
+                                <td>UBW-05</td>
+                                <td>
+                                    <div class="title-main">Homepage sections are dense and under-structured</div>
+                                    <div class="title-note">Longer sections reduce scanning speed and bury stronger messages.</div>
+                                </td>
+                                <td>Homepage</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>Stakeholders and prospective clients need quicker comprehension of services, proof, and outcomes.</td>
+                                <td>Use tighter summaries, clearer subheads, and stronger section spacing to improve scanability.</td>
+                            </tr>
+                            <tr data-priority="high" data-section="homepage">
+                                <td>UBW-06</td>
+                                <td>
+                                    <div class="title-main">CTAs are not strong enough to support booking behaviour</div>
+                                    <div class="title-note">Buttons are visible, but intent and urgency remain generic.</div>
+                                </td>
+                                <td>Homepage</td>
+                                <td class="impact-high">High</td>
+                                <td>The stated conversion goal is to excite, inspire, and drive bookings, which requires more active prompting.</td>
+                                <td>Shift to clearer action language and repeat the primary conversion path more consistently.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="services">
+                                <td>UBW-07</td>
+                                <td>
+                                    <div class="title-main">Service descriptions are clear at a high level but not differentiated enough</div>
+                                    <div class="title-note">Capabilities are visible, yet outcomes and distinctions are often too subtle.</div>
+                                </td>
+                                <td>Services</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>Prospective clients need fast clarity on fit, not just a list of offerings.</td>
+                                <td>Frame each service with use cases, outcomes, and proof rather than description alone.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="services">
+                                <td>UBW-08</td>
+                                <td>
+                                    <div class="title-main">Services and project proof are not tightly connected</div>
+                                    <div class="title-note">Relevant work exists, but the UX bridge from capability pages to proof points could be stronger.</div>
+                                </td>
+                                <td>Services</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>Benchmark sites make it easier to validate capability through directly related case studies.</td>
+                                <td>Pair each service area with one to three highly relevant project examples.</td>
+                            </tr>
+                            <tr data-priority="high" data-section="projects">
+                                <td>UBW-09</td>
+                                <td>
+                                    <div class="title-main">Projects are visually strong but could be easier to browse</div>
+                                    <div class="title-note">Large project libraries create cognitive load and filtering is not dominant enough.</div>
+                                </td>
+                                <td>Projects</td>
+                                <td class="impact-high">High</td>
+                                <td>Projects are a core trust and conversion asset for service businesses, especially in construction.</td>
+                                <td>Prioritise featured projects, stronger categorisation, and clearer browse entry points.</td>
+                            </tr>
+                            <tr data-priority="high" data-section="projects">
+                                <td>UBW-10</td>
+                                <td>
+                                    <div class="title-main">Project pages do not consistently structure proof in a clear, repeatable way</div>
+                                    <div class="title-note">Imagery and metadata help, but challenge, solution, and outcome are not consistently structured.</div>
+                                </td>
+                                <td>Projects</td>
+                                <td class="impact-high">High</td>
+                                <td>This limits the site’s ability to build stakeholder confidence and partner buy-in as strongly as it could.</td>
+                                <td>Adopt a repeatable project page structure that surfaces scope, delivery approach, and outcomes more clearly.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="projects">
+                                <td>UBW-11</td>
+                                <td>
+                                    <div class="title-main">Project next steps are not always immediately obvious</div>
+                                    <div class="title-note">Project pages inform, but they do not always turn that interest into a clear action.</div>
+                                </td>
+                                <td>Projects</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>High-intent users should be guided toward contact, related sectors, or capability pages.</td>
+                                <td>Add persistent related pathways and a stronger post-project CTA pattern.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="trust">
+                                <td>UBW-12</td>
+                                <td>
+                                    <div class="title-main">Trust signals are present but not surfaced assertively enough</div>
+                                    <div class="title-note">Clients, HSEQ, community information, and project scale are visible, but not packaged as strong trust-building UI elements.</div>
+                                </td>
+                                <td>Trust & Credibility</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>Construction buyers and stakeholders need explicit reassurance, not implied credibility alone.</td>
+                                <td>Bring certifications, clients, years, sector breadth, and key proof points higher and make them more scannable.</td>
+                            </tr>
+                            <tr data-priority="high" data-section="lead">
+                                <td>UBW-13</td>
+                                <td>
+                                    <div class="title-main">Enquiry pathways appear too late and too softly</div>
+                                    <div class="title-note">Forms exist, but they are not doing enough to convert motivated interest into action.</div>
+                                </td>
+                                <td>Lead Generation</td>
+                                <td class="impact-high">High</td>
+                                <td>Driving bookings requires visible, repeated, low-friction enquiry prompts.</td>
+                                <td>Bring contact prompts earlier into the page flow and explain what happens next after enquiry.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="lead">
+                                <td>UBW-14</td>
+                                <td>
+                                    <div class="title-main">Contact forms lack reassurance and expectation-setting</div>
+                                    <div class="title-note">There is limited guidance around response timing, consultation value, or what information is most useful.</div>
+                                </td>
+                                <td>Lead Generation</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>Users are more likely to enquire when expectations and benefits are clear.</td>
+                                <td>Add support text that clarifies response time, project fit, and the next step.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="mobile">
+                                <td>UBW-15</td>
+                                <td>
+                                    <div class="title-main">Mobile pages retain too much desktop density</div>
+                                    <div class="title-note">The mobile layouts are consistent, but long text sections and deep page length reduce momentum.</div>
+                                </td>
+                                <td>Mobile</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>Mobile users need faster comprehension and clearer action placement.</td>
+                                <td>Condense long sections, improve spacing, and prioritise critical actions and information earlier.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="mobile">
+                                <td>UBW-16</td>
+                                <td>
+                                    <div class="title-main">Mobile menu depth is hard to scan</div>
+                                    <div class="title-note">Large typography helps visibility, but the menu becomes very long and action-poor.</div>
+                                </td>
+                                <td>Mobile</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>Important pathways can be delayed by long navigation stacks.</td>
+                                <td>Use collapsible sub-sections and elevate the key CTA near the top of the menu.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="footer">
+                                <td>UBW-17</td>
+                                <td>
+                                    <div class="title-main">Footer is comprehensive but overly dense</div>
+                                    <div class="title-note">The footer contains useful links and contact details, but scanability is limited.</div>
+                                </td>
+                                <td>Footer</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>The footer should reinforce orientation, trust, and final conversion, not just hold links.</td>
+                                <td>Reduce visual density and add a more explicit closing action or trust statement.</td>
+                            </tr>
+                            <tr data-priority="high" data-section="global">
+                                <td>UBW-18</td>
+                                <td>
+                                    <div class="title-main">The current design system does not make editing easy for non-technical users</div>
+                                    <div class="title-note">Client feedback indicates the site has not been updated consistently because templates are difficult to work with.</div>
+                                </td>
+                                <td>Global</td>
+                                <td class="impact-high">High</td>
+                                <td>A hard-to-manage backend directly impacts site upkeep, publishing confidence, and organisational trust in the platform.</td>
+                                <td>Redesign the component system around simpler reusable modules with clearer CMS rules and less technical dependency.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="global">
+                                <td>UBW-S01</td>
+                                <td><div class="title-main">Support: black, white, and orange are consistent but do not create enough emphasis tiers</div><div class="title-note">The palette feels controlled, yet it is not being used strongly enough to separate primary and secondary actions.</div></td>
+                                <td>Global</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>Without clear emphasis tiers, the interface can feel flatter than the underlying information needs.</td>
+                                <td>Define stronger use rules for primary CTAs, secondary actions, status panels, and proof modules.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="global">
+                                <td>UBW-S02</td>
+                                <td><div class="title-main">Support: page sections do not always separate distinctly enough</div><div class="title-note">Adjacent modules can feel visually similar, which reduces pacing and orientation.</div></td>
+                                <td>Global</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>Users benefit from stronger spatial cues between topics and actions.</td>
+                                <td>Increase section contrast through spacing, background changes, and clearer heading blocks.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="global">
+                                <td>UBW-S03</td>
+                                <td><div class="title-main">Support: button hierarchy appears more consistent than meaning hierarchy</div><div class="title-note">Actions are styled consistently, but not always meaningfully differentiated.</div></td>
+                                <td>Global</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>Users need a clearer sense of which action is primary, secondary, or simply navigational.</td>
+                                <td>Create a clearer button system with distinct priorities and usage rules.</td>
+                            </tr>
+                            <tr data-priority="structural" data-section="global">
+                                <td>UBW-S04</td>
+                                <td><div class="title-main">Support: template complexity appears to have reduced internal publishing confidence</div><div class="title-note">This follows from direct client feedback on update difficulty and long periods without meaningful site refresh.</div></td>
+                                <td>Global</td>
+                                <td class="impact-structural">Structural</td>
+                                <td>Publishing friction often translates into stale content, delayed updates, and organisational avoidance.</td>
+                                <td>Use simpler content blocks and stricter layout rules in any future rebuild.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="homepage">
+                                <td>UBW-S05</td>
+                                <td><div class="title-main">Support: homepage trust cues are present but not staged early enough</div><div class="title-note">Proof tends to appear after users have already worked through denser explanatory sections.</div></td>
+                                <td>Homepage</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>Early reassurance supports confidence faster, especially for higher-consideration service decisions.</td>
+                                <td>Move stronger proof modules closer to the top of the homepage.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="homepage">
+                                <td>UBW-S06</td>
+                                <td><div class="title-main">Support: section intros could do more to orient users before detail</div><div class="title-note">Some homepage sections move into detail before establishing the purpose of the block.</div></td>
+                                <td>Homepage</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>Users scan by cues and summaries before committing attention.</td>
+                                <td>Use short framing statements before detailed grids or longer blocks.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="homepage">
+                                <td>UBW-S07</td>
+                                <td><div class="title-main">Support: homepage card rhythm does not always build momentum</div><div class="title-note">Modules feel orderly, but not always sequenced to deepen confidence progressively.</div></td>
+                                <td>Homepage</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>Good page rhythm moves users from relevance to proof to action.</td>
+                                <td>Resequence blocks so that capability, credibility, and next step build on each other more deliberately.</td>
+                            </tr>
+                            <tr data-priority="high" data-section="homepage">
+                                <td>UBW-S08</td>
+                                <td><div class="title-main">Support: the homepage is not yet operating as a strong booking funnel</div><div class="title-note">The current flow supports browsing more readily than committed enquiry.</div></td>
+                                <td>Homepage</td>
+                                <td class="impact-high">High</td>
+                                <td>For a booking-led objective, the homepage needs to create more directional momentum.</td>
+                                <td>Add more deliberate CTA repetition, trust adjacency, and page-end conversion reinforcement.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="services">
+                                <td>UBW-S09</td>
+                                <td><div class="title-main">Support: service pages could signal audience fit more clearly</div><div class="title-note">It is not always obvious which sectors or project types map best to each capability.</div></td>
+                                <td>Services</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>Audience-fit cues reduce uncertainty and speed up self-selection.</td>
+                                <td>Introduce sector tags, project type cues, or short audience-fit summaries.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="services">
+                                <td>UBW-S10</td>
+                                <td><div class="title-main">Support: service pages need clearer summary hierarchy above the fold</div><div class="title-note">Important service framing can be diluted by long text or repeated visual treatment.</div></td>
+                                <td>Services</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>Users should understand the service promise quickly before reading detail.</td>
+                                <td>Use stronger summary blocks, key bullets, and proof anchors near the top of each service page.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="services">
+                                <td>UBW-S11</td>
+                                <td><div class="title-main">Support: service-page CTAs are not always integrated tightly with proof</div><div class="title-note">Action moments often sit apart from the most confidence-building content.</div></td>
+                                <td>Services</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>CTAs work harder when they sit beside evidence and relevance.</td>
+                                <td>Place contact prompts adjacent to related projects, logos, or performance indicators.</td>
+                            </tr>
+                            <tr data-priority="high" data-section="projects">
+                                <td>UBW-S12</td>
+                                <td><div class="title-main">Support: project archive filtering is too limited for the volume of work shown</div><div class="title-note">Large project volume is a strength, but it increases browse friction when narrowing tools are not prominent or specific enough.</div></td>
+                                <td>Projects</td>
+                                <td class="impact-high">High</td>
+                                <td>Users need faster ways to identify relevant work by sector, scale, or service.</td>
+                                <td>Improve archive entry points through featured collections, clearer tags, and more visible filtering controls.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="projects">
+                                <td>UBW-S13</td>
+                                <td><div class="title-main">Support: project metadata is useful but not always visually dominant enough</div><div class="title-note">Important facts can be present without being easy to scan.</div></td>
+                                <td>Projects</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>Metadata is often what helps users judge relevance and scale quickly.</td>
+                                <td>Promote key stats and project facts into a clearer visual summary zone.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="projects">
+                                <td>UBW-S14</td>
+                                <td><div class="title-main">Support: related project navigation could better deepen engagement</div><div class="title-note">Project pages can feel like dead ends rather than steps in a larger proof journey.</div></td>
+                                <td>Projects</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>Related exploration helps users build confidence through repeated proof exposure.</td>
+                                <td>Add stronger “related projects,” “same sector,” or “same capability” pathways.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="projects">
+                                <td>UBW-S15</td>
+                                <td><div class="title-main">Support: project page pacing could better alternate image, proof, and action</div><div class="title-note">Longer sections reduce the persuasive rhythm of project pages.</div></td>
+                                <td>Projects</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>Good project pages feel guided rather than documentary.</td>
+                                <td>Use a tighter alternation of summary, media, metrics, and enquiry prompts.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="trust">
+                                <td>UBW-S16</td>
+                                <td><div class="title-main">Support: trust material is present across the site, but not consolidated enough</div><div class="title-note">Credibility signals are distributed rather than orchestrated.</div></td>
+                                <td>Trust & Credibility</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>Scattered reassurance is less powerful than structured reassurance.</td>
+                                <td>Create clearer trust modules that package credentials, client proof, and delivery confidence together.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="trust">
+                                <td>UBW-S17</td>
+                                <td><div class="title-main">Support: trust signals could be more visible in high-intent areas</div><div class="title-note">Proof is not always adjacent to contact prompts or service decisions.</div></td>
+                                <td>Trust & Credibility</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>Reassurance is most effective when it appears directly before moments of choice.</td>
+                                <td>Position trust modules beside enquiries, service CTAs, and project calls to action.</td>
+                            </tr>
+                            <tr data-priority="high" data-section="lead">
+                                <td>UBW-S18</td>
+                                <td><div class="title-main">Support: contact opportunities should appear earlier on long pages</div><div class="title-note">Many pages ask users to absorb significant information before offering a next step.</div></td>
+                                <td>Lead Generation</td>
+                                <td class="impact-high">High</td>
+                                <td>Long-service buying journeys still need visible conversion checkpoints.</td>
+                                <td>Add in-page contact prompts earlier and repeat them more intentionally.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="lead">
+                                <td>UBW-S19</td>
+                                <td><div class="title-main">Support: form framing is more functional than relational</div><div class="title-note">Forms work clearly, but do not yet feel like a guided start to a project conversation.</div></td>
+                                <td>Lead Generation</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>The enquiry experience should feel supportive, not transactional.</td>
+                                <td>Introduce stronger form framing and lighter expectation-setting around the next step.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="lead">
+                                <td>UBW-S20</td>
+                                <td><div class="title-main">Support: contact accessibility could be more persistent across page types</div><div class="title-note">The route to contact is available, but not consistently foregrounded.</div></td>
+                                <td>Lead Generation</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>Persistent access reduces friction for high-intent users.</td>
+                                <td>Use a more persistent contact pathway in headers, section endings, and key templates.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="mobile">
+                                <td>UBW-S21</td>
+                                <td><div class="title-main">Support: mobile hero and intro zones should compress faster</div><div class="title-note">Users should reach relevance and action earlier on smaller screens.</div></td>
+                                <td>Mobile</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>Mobile users typically commit less attention before deciding whether to continue.</td>
+                                <td>Reduce intro density and bring proof or CTA cues closer to the top of mobile layouts.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="mobile">
+                                <td>UBW-S22</td>
+                                <td><div class="title-main">Support: mobile spacing does not always offset long-form density enough</div><div class="title-note">The experience remains coherent, but not always easy to absorb.</div></td>
+                                <td>Mobile</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>Spacing is doing a significant amount of UX work on mobile and should be used more aggressively.</td>
+                                <td>Increase spacing around section headings, cards, proof blocks, and actions on mobile.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="mobile">
+                                <td>UBW-S23</td>
+                                <td><div class="title-main">Support: long mobile menus delay access to high-value actions</div><div class="title-note">Contact and priority paths should arrive sooner within the navigation experience.</div></td>
+                                <td>Mobile</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>Long menus create effort before intent can be acted on.</td>
+                                <td>Promote “Contact” and core journeys higher within the mobile menu stack.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="footer">
+                                <td>UBW-S24</td>
+                                <td><div class="title-main">Support: footer could work harder as a final reassurance zone</div><div class="title-note">It currently performs more as a directory than as a conversion or credibility close.</div></td>
+                                <td>Footer</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>End-of-page confidence cues help retain intent after long browsing journeys.</td>
+                                <td>Add a stronger closing CTA, trust statement, or proof summary to the footer.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="footer">
+                                <td>UBW-S25</td>
+                                <td><div class="title-main">Support: footer link grouping could be more strategic</div><div class="title-note">Useful links are present, but the hierarchy does not clearly separate action, company, and utility.</div></td>
+                                <td>Footer</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>Clear grouping helps users choose what to do next instead of scanning a mixed list.</td>
+                                <td>Reframe the footer into clear action, company, projects, and support groups.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="global">
+                                <td>UBW-S26</td>
+                                <td><div class="title-main">Support: the site lacks enough contrast between informational and action-oriented modules</div><div class="title-note">Users are not always cued into whether a block is for reading, validating, or acting.</div></td>
+                                <td>Global</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>Stronger module distinction improves clarity and momentum.</td>
+                                <td>Introduce clearer patterns for proof blocks, CTA blocks, and informational content blocks.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="homepage">
+                                <td>UBW-S27</td>
+                                <td><div class="title-main">Support: news and article-style formatting patterns need stronger hierarchy</div><div class="title-note">Where long-form formats appear, they need better framing and readability support.</div></td>
+                                <td>Homepage</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>Editorial-style formats can quickly become dense without clear structure.</td>
+                                <td>Use stronger headings, spacing, metadata, and preview patterns for article-like modules.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="projects">
+                                <td>UBW-S28</td>
+                                <td><div class="title-main">Support: project previews should communicate relevance faster before click-through</div><div class="title-note">Cards and previews need to do more upfront sorting work.</div></td>
+                                <td>Projects</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>Users often decide whether to click based on the first few relevance signals.</td>
+                                <td>Increase emphasis on sector, location, type, or scope in preview cards.</td>
+                            </tr>
+                            <tr data-priority="structural" data-section="global">
+                                <td>UBW-S29</td>
+                                <td><div class="title-main">Support: any future uplift should solve both frontend clarity and backend usability together</div><div class="title-note">Improving one without the other risks returning to the same maintenance problems.</div></td>
+                                <td>Global</td>
+                                <td class="impact-structural">Structural</td>
+                                <td>The client’s dissatisfaction is not only visual; it is also operational.</td>
+                                <td>Treat UX and authoring model redesign as linked workstreams.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="projects">
+                                <td>UBW-S38</td>
+                                <td><div class="title-main">Support: project imagery would benefit from a zoom or detail-view interaction</div><div class="title-note">Project images are a strength, but the current experience does not appear to support closer inspection when users want to study details.</div></td>
+                                <td>Projects</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>High-value visual proof works harder when users can inspect it more closely.</td>
+                                <td>Add a zoom, lightbox, or expanded-view interaction for project imagery.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="projects">
+                                <td>UBW-S39</td>
+                                <td><div class="title-main">Support: related-content tagging is not doing enough to connect similar work or stories</div><div class="title-note">Users should be able to move naturally into similar projects or related news without relying on the main navigation.</div></td>
+                                <td>Projects</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>Cross-linking by relevance helps build confidence and keeps users in the journey.</td>
+                                <td>Introduce clearer tags or related-content modules for similar projects and similar news items.</td>
+                            </tr>
+                            <tr data-priority="high" data-section="lead">
+                                <td>UBW-S40</td>
+                                <td><div class="title-main">Support: pages need stronger “stop points” that offer the next best action without relying on navigation</div><div class="title-note">Users should consistently reach moments where the page itself tells them what to do next, whether that is contact, similar work, related insight, or a relevant service.</div></td>
+                                <td>Lead Generation</td>
+                                <td class="impact-high">High</td>
+                                <td>Strong page-level stop points reduce dependence on header navigation and improve flow toward contact.</td>
+                                <td>Build in-page next-step modules across templates so every major page offers a contextual onward action.</td>
+                            </tr>
+                            <tr data-priority="high" data-section="global">
+                                <td>UBW-S30</td>
+                                <td><div class="title-main">Support: a visible “Select Page” control suggests a template or navigation artifact is surfacing in the experience</div><div class="title-note">This appears prominently near the top of the homepage and reads as an unintended interface element.</div></td>
+                                <td>Global</td>
+                                <td class="impact-high">High</td>
+                                <td>Visible template artifacts can reduce trust and reinforce the sense that the site is challenging to manage cleanly.</td>
+                                <td>Review template outputs and remove authoring or navigation artifacts from the published interface.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="homepage">
+                                <td>UBW-S31</td>
+                                <td><div class="title-main">Support: stylised split-word headings reduce readability and polish</div><div class="title-note">Examples such as “U NPARALLELED” and “u Ndoubtedly better work” interrupt recognition and make the motif work harder than the user should have to.</div></td>
+                                <td>Homepage</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>Brand motifs should support reading, not make headlines slower to parse.</td>
+                                <td>Use the “U” device more selectively and preserve headline legibility first.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="homepage">
+                                <td>UBW-S32</td>
+                                <td><div class="title-main">Support: duplicated descriptive copy weakens confidence and page efficiency</div><div class="title-note">The same explanatory statement about delivering excellent work appears twice in close succession on the homepage.</div></td>
+                                <td>Homepage</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>Repeated copy makes the page feel less intentional and reduces the value of each section.</td>
+                                <td>Remove repetition and give each homepage block a distinct job.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="homepage">
+                                <td>UBW-S33</td>
+                                <td><div class="title-main">Support: the Instagram feed competes with the core conversion journey</div><div class="title-note">A sizable social feed appears before News & Insights and client proof, introducing off-site distraction into the middle of the homepage journey.</div></td>
+                                <td>Homepage</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>Social proof can help, but off-site content blocks should not interrupt the main decision path.</td>
+                                <td>Reduce the feed’s prominence or move it lower so capability, trust, and contact pathways stay primary.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="homepage">
+                                <td>UBW-S34</td>
+                                <td><div class="title-main">Support: news preview formatting becomes repetitive quickly</div><div class="title-note">The News & Insights section uses repeated “Read More” cards with similar hierarchy, making it harder to distinguish priority stories at a glance.</div></td>
+                                <td>Homepage</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>Editorial modules need stronger hierarchy to avoid becoming a flat list of equally weighted items.</td>
+                                <td>Vary story emphasis and strengthen preview hierarchy with clearer metadata, image rhythm, or featured-story treatment.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="trust">
+                                <td>UBW-S35</td>
+                                <td><div class="title-main">Support: trust links would benefit from stronger polish and proof framing</div><div class="title-note">Footer trust messaging includes a visible “Safety Certifcation” typo, which softens the authority of an otherwise important reassurance cue.</div></td>
+                                <td>Trust & Credibility</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>Trust signals are most effective when their presentation is precise and high confidence.</td>
+                                <td>Review and tighten the wording, hierarchy, and QA of trust-related links and labels.</td>
+                            </tr>
+                            <tr data-priority="medium" data-section="footer">
+                                <td>UBW-S36</td>
+                                <td><div class="title-main">Support: footer duplicates too much navigation without enough strategic framing</div><div class="title-note">The footer repeats top-level pages, sectors, services, social links, contact details, and utility items in one dense block.</div></td>
+                                <td>Footer</td>
+                                <td class="impact-medium">Medium</td>
+                                <td>Dense repetition increases scanning effort and makes the footer feel administrative rather than helpful.</td>
+                                <td>Reduce duplication and prioritise the footer around contact, trust, and a smaller set of high-value links.</td>
+                            </tr>
+                            <tr data-priority="high" data-section="global">
+                                <td>UBW-S37</td>
+                                <td><div class="title-main">Support: the current experience shows signs of template-driven compromise rather than fully intentional UX composition</div><div class="title-note">Visible interface artifacts, repeated copy, and awkward heading treatments collectively suggest the design system is shaping the experience more than intended.</div></td>
+                                <td>Global</td>
+                                <td class="impact-high">High</td>
+                                <td>This pattern supports the client’s feedback that a front-end-only refresh may not fully resolve the underlying issue.</td>
+                                <td>Use the next phase to redesign the system and templates together, not only the page styling.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="benchmarking" class="tab-content">
+            <div class="section-header">
+                <h2>Benchmarking</h2>
+                <p>How the current experience compares with the inspiration and competitor set across the most important UX decision areas.</p>
+            </div>
+
+            <div class="overview-section">
+                <div class="overview-header">
+                    <div>
+                        <h3>Benchmark Takeaway</h3>
+                        <span class="badge badge-warning">Opportunity Gap</span>
+                    </div>
+                </div>
+                <p class="overview-description">
+                    The benchmark set does not simply look more modern. The strongest examples make it easier to understand what the business does, where it is credible, how projects prove capability, and what action a user should take next. UBW already has the raw ingredients to compete, but the current site packages them less effectively.
+                </p>
+            </div>
+
+            <table class="benchmark-table">
+                <thead>
+                    <tr>
+                        <th>Area</th>
+                        <th>UBW Today</th>
+                        <th>What Stronger References Do Better</th>
+                        <th>Opportunity For UBW</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Homepage clarity</strong></td>
+                        <td>Strong visual presence, but the opening value proposition and action path are not as explicit as they could be.</td>
+                        <td>Sites such as Unita, SHAPE, and Intermain more quickly establish what they do, where they specialise, and what the user should explore next.</td>
+                        <td>Use the first viewport to combine differentiation, proof, and one clear action.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Service discoverability</strong></td>
+                        <td>Services are present and structured, but the experience still asks users to do more interpretation.</td>
+                        <td>Stronger references package services with clearer summaries, sector cues, and more immediate proof.</td>
+                        <td>Create stronger service summaries and clearer bridges into related project proof.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Project browsing</strong></td>
+                        <td>Project imagery is strong, but discoverability and relevance scanning are less efficient.</td>
+                        <td>Better references create easier project archives with clearer filters, tags, or portfolio framing.</td>
+                        <td>Improve project archive entry points and relevance cues before click-through.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Project proof structure</strong></td>
+                        <td>Projects communicate credibility, but they do not always package proof in the clearest way.</td>
+                        <td>Stronger examples present project facts, delivery context, and outcomes in a more repeatable structure.</td>
+                        <td>Build a more consistent project template that leads with clarity and proof.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Trust signals</strong></td>
+                        <td>Trust signals exist, but they are not always surfaced where they have the most influence.</td>
+                        <td>Leading references make trust feel deliberate through stronger statistics, affiliations, logos, and reassurance modules.</td>
+                        <td>Use trust as an active UX layer, not just background credibility.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Navigation guidance</strong></td>
+                        <td>Depth is present, though prioritisation could be stronger.</td>
+                        <td>Better examples make it easier to self-select by sector, service, or project type.</td>
+                        <td>Simplify primary journeys and use progressive disclosure for depth.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Booking momentum</strong></td>
+                        <td>Contact options exist, but the site behaves more like a brochure than a guided conversion journey.</td>
+                        <td>Stronger sites repeat contact cues more intentionally and place action beside reassurance.</td>
+                        <td>Improve CTA adjacency, repetition, and expectation-setting across the site.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Internal usability</strong></td>
+                        <td>Client feedback indicates the current system is difficult to update and maintain.</td>
+                        <td>The strongest future-state direction is not just better design, but simpler authoring and governance.</td>
+                        <td>Treat CMS simplicity as a core success criterion in any redesign path.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="cards-grid">
+                <div class="summary-card">
+                    <h4><span class="icon green"></span>Where UBW Is Competitive</h4>
+                    <ul>
+                        <li><strong>Visual tone:</strong> the site already feels premium and credible.</li>
+                        <li><strong>Project imagery:</strong> the work itself reads strongly.</li>
+                        <li><strong>Breadth:</strong> UBW has enough services, projects, and proof material to support a high-quality site.</li>
+                    </ul>
+                </div>
+                <div class="summary-card">
+                    <h4><span class="icon yellow"></span>Where The Gap Opens Up</h4>
+                    <ul>
+                        <li><strong>Hierarchy:</strong> better references guide the eye faster.</li>
+                        <li><strong>Project UX:</strong> better references make proof easier to browse and understand.</li>
+                        <li><strong>Conversion:</strong> better references place action closer to reassurance.</li>
+                    </ul>
+                </div>
+                <div class="summary-card">
+                    <h4><span class="icon red"></span>Highest Leverage Borrowed Behaviours</h4>
+                    <ul>
+                        <li><strong>Clearer service landing patterns</strong> with stronger summaries and proof links.</li>
+                        <li><strong>Better project archive UX</strong> with stronger filtering and relevance cues.</li>
+                        <li><strong>More assertive trust packaging</strong> around key moments of decision.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="maturity" class="tab-content">
+            <div class="section-header">
+                <h2>Design System / UX Maturity</h2>
+                <p>A more granular view of how the current experience performs as a system, not just as a collection of pages.</p>
+            </div>
+
+            <div class="overview-section">
+                <div class="overview-header">
+                    <div>
+                        <h3>System Maturity Read</h3>
+                        <span class="badge badge-warning">Emerging, Not Mature</span>
+                    </div>
+                    <div class="overview-score">
+                        <div class="score-value">4.9</div>
+                        <div class="score-label">out of 10</div>
+                    </div>
+                </div>
+                <p class="overview-description">
+                    The current site demonstrates consistency, but still has room to mature. It has the beginnings of a design system through repeated patterns and a stable palette, yet it would benefit from stronger hierarchy, clearer component intent, clearer action prioritisation, and simpler authoring patterns.
+                </p>
+            </div>
+
+            <div class="maturity-grid">
+                <div class="maturity-card">
+                    <h3>Experience Layer</h3>
+                    <div class="maturity-row">
+                        <div class="maturity-name">Typography hierarchy</div>
+                        <div class="maturity-score">4.5 / 10</div>
+                        <div class="maturity-note">Consistent, but not expressive enough to separate headings, support text, and calls to action.</div>
+                    </div>
+                    <div class="maturity-row">
+                        <div class="maturity-name">Spacing rhythm</div>
+                        <div class="maturity-score">5.2 / 10</div>
+                        <div class="maturity-note">Orderly in places, but not always sufficient to create strong section pacing or visual rest.</div>
+                    </div>
+                    <div class="maturity-row">
+                        <div class="maturity-name">CTA hierarchy</div>
+                        <div class="maturity-score">4.8 / 10</div>
+                        <div class="maturity-note">Actions are visible, but not consistently prioritised around booking or enquiry momentum.</div>
+                    </div>
+                    <div class="maturity-row">
+                        <div class="maturity-name">Page hierarchy</div>
+                        <div class="maturity-score">5.0 / 10</div>
+                        <div class="maturity-note">Pages contain the right ingredients, but they are not always sequenced for fast comprehension.</div>
+                    </div>
+                    <div class="maturity-row">
+                        <div class="maturity-name">Mobile adaptation</div>
+                        <div class="maturity-score">5.4 / 10</div>
+                        <div class="maturity-note">Responsive and stable, but too much desktop density survives into mobile.</div>
+                    </div>
+                </div>
+
+                <div class="maturity-card">
+                    <h3>System Layer</h3>
+                    <div class="maturity-row">
+                        <div class="maturity-name">Component consistency</div>
+                        <div class="maturity-score">5.8 / 10</div>
+                        <div class="maturity-note">Components look related, but do not always communicate intent strongly enough.</div>
+                    </div>
+                    <div class="maturity-row">
+                        <div class="maturity-name">Proof modules</div>
+                        <div class="maturity-score">5.6 / 10</div>
+                        <div class="maturity-note">Trust and project proof exist, but need clearer, more reusable module patterns.</div>
+                    </div>
+                    <div class="maturity-row">
+                        <div class="maturity-name">Navigation system</div>
+                        <div class="maturity-score">5.0 / 10</div>
+                        <div class="maturity-note">Informationally rich, but insufficiently prioritised for fast decision-making.</div>
+                    </div>
+                    <div class="maturity-row">
+                        <div class="maturity-name">Template flexibility</div>
+                        <div class="maturity-score">4.2 / 10</div>
+                        <div class="maturity-note">Client feedback suggests the current template approach is hard to manage and evolve.</div>
+                    </div>
+                    <div class="maturity-row">
+                        <div class="maturity-name">CMS friendliness</div>
+                        <div class="maturity-score">3.8 / 10</div>
+                        <div class="maturity-note">A key constraint: operational usability appears to sit below what the client needs.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cards-grid">
+                <div class="summary-card">
+                    <h4><span class="icon green"></span>What Exists Today</h4>
+                    <ul>
+                        <li><strong>Consistency:</strong> the visual system is coherent, but could be more expressive and directive.</li>
+                        <li><strong>Repetition:</strong> there are enough recurring patterns to form the basis of a stronger system.</li>
+                        <li><strong>Brand tone:</strong> the aesthetic direction is already credible.</li>
+                    </ul>
+                </div>
+                <div class="summary-card">
+                    <h4><span class="icon yellow"></span>What Is Missing</h4>
+                    <ul>
+                        <li><strong>Emphasis rules:</strong> stronger logic for what should stand out, when, and why.</li>
+                        <li><strong>Proof modules:</strong> repeatable patterns for statistics, logos, trust, and project evidence.</li>
+                        <li><strong>Template simplicity:</strong> a more editable system for non-technical teams.</li>
+                    </ul>
+                </div>
+                <div class="summary-card">
+                    <h4><span class="icon red"></span>Maturity Priority</h4>
+                    <ul>
+                        <li><strong>1.</strong> Rebuild hierarchy and CTA logic.</li>
+                        <li><strong>2.</strong> Standardise project and trust components.</li>
+                        <li><strong>3.</strong> Simplify templates and CMS authoring patterns.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="sections" class="tab-content">
+            <div class="section-header">
+                <h2>By Section</h2>
+                <p>Audit findings grouped by the main service-site experience areas reviewed.</p>
+            </div>
+
+            <div class="section-block">
+                <div class="section-block-header">
+                    <h3>Global</h3>
+                    <div class="section-block-stats">
+                        <div class="section-block-stat"><div class="value">4</div><div class="label">Findings</div></div>
+                        <div class="section-block-stat"><div class="value">5.0</div><div class="label">Score</div></div>
+                    </div>
+                </div>
+                <div class="section-block-content">
+                    <div class="violation-item">
+                        <div class="violation-title">Visual styling is consistent, but hierarchy could be stronger</div>
+                        <div class="violation-note">Across the current site, headings, supporting text, and CTAs do not separate clearly enough to guide scanning. This contributes to the client’s sense that the current site feels harder to navigate than intended.</div>
+                        <div class="violation-meta">
+                            <span class="kpi-tag">Hierarchy</span>
+                            <span class="kpi-tag">Clarity</span>
+                        </div>
+                    </div>
+                    <div class="violation-item structural">
+                        <div class="violation-title">CMS authoring appears too dependent on technical understanding</div>
+                        <div class="violation-note">This is based on direct client feedback rather than inferred implementation detail. The current design pattern set appears to have created a publishing bottleneck.</div>
+                        <div class="violation-meta">
+                            <span class="kpi-tag">Maintainability</span>
+                            <span class="kpi-tag">Governance</span>
+                        </div>
+                    </div>
+                    <div class="violation-item medium">
+                        <div class="violation-title">Navigation contains strong information depth but could use stronger prioritisation</div>
+                        <div class="violation-note">Sectors and services are valuable, but their current presentation makes it harder to identify the fastest path forward.</div>
+                        <div class="violation-meta">
+                            <span class="kpi-tag">Navigation</span>
+                            <span class="kpi-tag">Information Architecture</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-block">
+                <div class="section-block-header">
+                    <h3>Homepage</h3>
+                    <div class="section-block-stats">
+                        <div class="section-block-stat"><div class="value">3</div><div class="label">Findings</div></div>
+                        <div class="section-block-stat"><div class="value">5.1</div><div class="label">Score</div></div>
+                    </div>
+                </div>
+                <div class="section-block-content">
+                    <div class="violation-item">
+                        <div class="violation-title">The homepage hero creates atmosphere before clarity</div>
+                        <div class="violation-note">Project photography is strong, but the opening message needs to do more to explain UBW’s expertise and audience fit within seconds.</div>
+                        <div class="violation-meta">
+                            <span class="kpi-tag">Value Proposition</span>
+                            <span class="kpi-tag">First Impression</span>
+                        </div>
+                    </div>
+                    <div class="violation-item medium">
+                        <div class="violation-title">Page sections are often too dense for fast executive scanning</div>
+                        <div class="violation-note">This is especially important given the mixed audience of potential partners, internal stakeholders, and prospective clients.</div>
+                        <div class="violation-meta">
+                            <span class="kpi-tag">Storytelling</span>
+                            <span class="kpi-tag">Readability</span>
+                        </div>
+                    </div>
+                    <div class="violation-item">
+                        <div class="violation-title">CTA language does not yet fully support the goal of driving bookings</div>
+                        <div class="violation-note">Calls to action need to feel more purposeful and outcome-driven rather than purely navigational.</div>
+                        <div class="violation-meta">
+                            <span class="kpi-tag">Conversion</span>
+                            <span class="kpi-tag">Bookings</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-block">
+                <div class="section-block-header">
+                    <h3>Services</h3>
+                    <div class="section-block-stats">
+                        <div class="section-block-stat"><div class="value">2</div><div class="label">Findings</div></div>
+                        <div class="section-block-stat"><div class="value">5.4</div><div class="label">Score</div></div>
+                    </div>
+                </div>
+                <div class="section-block-content">
+                    <div class="violation-item medium">
+                        <div class="violation-title">Capabilities are visible, but benefits and differentiation are still too generic</div>
+                        <div class="violation-note">Users can see what UBW offers, but not always why one capability matters or how UBW’s approach differs as quickly as it could.</div>
+                        <div class="violation-meta">
+                            <span class="kpi-tag">Services</span>
+                            <span class="kpi-tag">Positioning</span>
+                        </div>
+                    </div>
+                    <div class="violation-item medium">
+                        <div class="violation-title">Relevant project proof should sit closer to each service story</div>
+                        <div class="violation-note">Benchmark sites make it easier to connect capability claims to demonstrated results.</div>
+                        <div class="violation-meta">
+                            <span class="kpi-tag">Proof</span>
+                            <span class="kpi-tag">Case Studies</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-block">
+                <div class="section-block-header">
+                    <h3>Projects</h3>
+                    <div class="section-block-stats">
+                        <div class="section-block-stat"><div class="value">3</div><div class="label">Findings</div></div>
+                        <div class="section-block-stat"><div class="value">6.0</div><div class="label">Score</div></div>
+                    </div>
+                </div>
+                <div class="section-block-content">
+                    <div class="violation-item">
+                        <div class="violation-title">Project imagery is a strength, but browseability could be stronger</div>
+                        <div class="violation-note">The work looks credible. Finding the most relevant work can still require more effort than ideal.</div>
+                        <div class="violation-meta">
+                            <span class="kpi-tag">Portfolio</span>
+                            <span class="kpi-tag">Discovery</span>
+                        </div>
+                    </div>
+                    <div class="violation-item">
+                        <div class="violation-title">Project proof structure is not yet working as hard as it could</div>
+                        <div class="violation-note">Project pages should move beyond documentation into persuasion by packaging proof and outcomes in a clearer structure.</div>
+                        <div class="violation-meta">
+                            <span class="kpi-tag">Narrative</span>
+                            <span class="kpi-tag">Proof</span>
+                        </div>
+                    </div>
+                    <div class="violation-item medium">
+                        <div class="violation-title">Project pages need stronger onward journeys</div>
+                        <div class="violation-note">After viewing a project, users should have a clear next step into contact, similar work, or relevant capability.</div>
+                        <div class="violation-meta">
+                            <span class="kpi-tag">Conversion Path</span>
+                            <span class="kpi-tag">Engagement</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-block">
+                <div class="section-block-header">
+                    <h3>Trust & Credibility</h3>
+                    <div class="section-block-stats">
+                        <div class="section-block-stat"><div class="value">1</div><div class="label">Finding</div></div>
+                        <div class="section-block-stat"><div class="value">5.7</div><div class="label">Score</div></div>
+                    </div>
+                </div>
+                <div class="section-block-content">
+                    <div class="violation-item medium">
+                        <div class="violation-title">Proof exists but is not framed assertively enough</div>
+                        <div class="violation-note">Client logos, HSEQ material, and project breadth should carry more weight as persuasion devices.</div>
+                        <div class="violation-meta">
+                            <span class="kpi-tag">Trust Signals</span>
+                            <span class="kpi-tag">Stakeholder Buy-in</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-block">
+                <div class="section-block-header">
+                    <h3>Lead Generation</h3>
+                    <div class="section-block-stats">
+                        <div class="section-block-stat"><div class="value">2</div><div class="label">Findings</div></div>
+                        <div class="section-block-stat"><div class="value">4.8</div><div class="label">Score</div></div>
+                    </div>
+                </div>
+                <div class="section-block-content">
+                    <div class="violation-item">
+                        <div class="violation-title">Enquiry prompts are not prominent enough for a booking-led goal</div>
+                        <div class="violation-note">The current flow feels more informational than action-oriented, which limits conversion momentum.</div>
+                        <div class="violation-meta">
+                            <span class="kpi-tag">Bookings</span>
+                            <span class="kpi-tag">CTAs</span>
+                        </div>
+                    </div>
+                    <div class="violation-item medium">
+                        <div class="violation-title">Forms need more reassurance and expectation-setting</div>
+                        <div class="violation-note">A stronger form experience would help reduce hesitation and improve enquiry confidence.</div>
+                        <div class="violation-meta">
+                            <span class="kpi-tag">Forms</span>
+                            <span class="kpi-tag">Confidence</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-block">
+                <div class="section-block-header">
+                    <h3>Mobile & Footer</h3>
+                    <div class="section-block-stats">
+                        <div class="section-block-stat"><div class="value">3</div><div class="label">Findings</div></div>
+                        <div class="section-block-stat"><div class="value">5.3</div><div class="label">Score</div></div>
+                    </div>
+                </div>
+                <div class="section-block-content">
+                    <div class="violation-item medium">
+                        <div class="violation-title">Mobile pages remain too dense for fast consumption</div>
+                        <div class="violation-note">The responsive experience is functional, but it carries too much long-form density and long navigation behaviour into smaller screens.</div>
+                        <div class="violation-meta">
+                            <span class="kpi-tag">Mobile Readability</span>
+                            <span class="kpi-tag">Scroll Depth</span>
+                        </div>
+                    </div>
+                    <div class="violation-item medium">
+                        <div class="violation-title">Mobile menu prioritisation needs improvement</div>
+                        <div class="violation-note">Key actions and top pathways should be reachable faster.</div>
+                        <div class="violation-meta">
+                            <span class="kpi-tag">Mobile Navigation</span>
+                            <span class="kpi-tag">CTA Visibility</span>
+                        </div>
+                    </div>
+                    <div class="violation-item medium">
+                        <div class="violation-title">Footer is useful, but should do more than list links</div>
+                        <div class="violation-note">The final site touchpoint should reinforce trust and encourage contact rather than simply close the page.</div>
+                        <div class="violation-meta">
+                            <span class="kpi-tag">Footer</span>
+                            <span class="kpi-tag">Closing Action</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="quick-wins" class="tab-content">
+            <div class="section-header">
+                <h2>Quick Wins</h2>
+                <p>Low-complexity improvements that would immediately improve clarity, persuasion, and usability.</p>
+            </div>
+
+            <div class="quick-win-card">
+                <div class="quick-win-header">
+                    <h4>Rewrite the homepage hero to state who UBW is for and what makes it different</h4>
+                    <span class="quick-win-effort">Copy + Design</span>
+                </div>
+                <div class="quick-win-body">
+                    <p><strong>Issue:</strong> The current top-of-page message leads with mood more than clarity.</p>
+                    <p><strong>Fix:</strong> Introduce a sharper headline, one supporting sentence, and a primary CTA focused on consultation or project discussion.</p>
+                    <p class="quick-win-impact">Improves first-impression clarity and early stakeholder buy-in.</p>
+                </div>
+            </div>
+
+            <div class="quick-win-card">
+                <div class="quick-win-header">
+                    <h4>Simplify the navigation and mobile menu hierarchy</h4>
+                    <span class="quick-win-effort">IA + UX</span>
+                </div>
+                <div class="quick-win-body">
+                    <p><strong>Issue:</strong> Navigation depth is useful but visually crowded.</p>
+                    <p><strong>Fix:</strong> Prioritise core pathways, collapse secondary lists, and elevate the primary contact action.</p>
+                    <p class="quick-win-impact">Reduces friction for both desktop and mobile users.</p>
+                </div>
+            </div>
+
+            <div class="quick-win-card">
+                <div class="quick-win-header">
+                    <h4>Turn project pages into repeatable proof-led templates</h4>
+                    <span class="quick-win-effort">Content Model</span>
+                </div>
+                <div class="quick-win-body">
+                    <p><strong>Issue:</strong> Project pages look credible, but they do not consistently surface the most persuasive proof and outcomes clearly enough.</p>
+                    <p><strong>Fix:</strong> Use a fixed structure that prioritises overview, scope, key stats, delivery approach, and clear next step.</p>
+                    <p class="quick-win-impact">Strengthens project proof and improves conversion support.</p>
+                </div>
+            </div>
+
+            <div class="quick-win-card">
+                <div class="quick-win-header">
+                    <h4>Bring trust signals much higher in the page flow</h4>
+                    <span class="quick-win-effort">Template Update</span>
+                </div>
+                <div class="quick-win-body">
+                    <p><strong>Issue:</strong> Important credibility material exists but lacks emphasis.</p>
+                    <p><strong>Fix:</strong> Surface clients, HSEQ, years of experience, sector reach, and key proof points earlier on homepage and service pages.</p>
+                    <p class="quick-win-impact">Creates faster confidence for external stakeholders and potential partners.</p>
+                </div>
+            </div>
+
+            <div class="quick-win-card">
+                <div class="quick-win-header">
+                    <h4>Strengthen form support UX and conversion cues</h4>
+                    <span class="quick-win-effort">Copy Update</span>
+                </div>
+                <div class="quick-win-body">
+                    <p><strong>Issue:</strong> Contact forms appear as utilities rather than as guided opportunities to start a project conversation.</p>
+                    <p><strong>Fix:</strong> Add a short reassurance line covering response expectations and what users can expect next.</p>
+                    <p class="quick-win-impact">Reduces hesitation and better supports booking intent.</p>
+                </div>
+            </div>
+
+            <div class="quick-win-card">
+                <div class="quick-win-header">
+                    <h4>Redesign reusable CMS components for easier internal editing</h4>
+                    <span class="quick-win-effort">Template Simplification</span>
+                </div>
+                <div class="quick-win-body">
+                    <p><strong>Issue:</strong> Client feedback indicates the current template system is difficult to manage and update efficiently.</p>
+                    <p><strong>Fix:</strong> Reduce custom layout dependencies and rebuild pages with simpler, modular content blocks that enforce clearer rules.</p>
+                    <p class="quick-win-impact">Improves publishing confidence and long-term site quality.</p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h4>Recommended Rebuild Priorities</h4>
+                <ul>
+                    <li><strong>1.</strong> Clarify the value proposition and contact pathway on the homepage.</li>
+                    <li><strong>2.</strong> Rework navigation and project discovery around clearer sector and service journeys.</li>
+                    <li><strong>3.</strong> Build a simpler CMS component model so the site can be updated consistently without technical bottlenecks.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="pathways" class="tab-content">
+            <div class="section-header">
+                <h2>Ways Forward</h2>
+                <p>Two practical delivery paths for moving from audit to implementation, with indicative effort to support planning and budget discussions.</p>
+            </div>
+
+            <div class="overview-section">
+                <div class="overview-header">
+                    <div>
+                        <h3>Decision Framing</h3>
+                        <span class="badge badge-caution">Planning View</span>
+                    </div>
+                </div>
+                <p class="overview-description">
+                    There are two viable ways to move forward from this audit. The first is a full retheme that rethinks the site holistically around clearer hierarchy, stronger project proof, better conversion pathways, and a simpler CMS editing model. The second is an incremental optimisation program that converts this audit into a prioritised backlog and redesigns or rebuilds the experience one element at a time. Based on the issues surfaced in this audit and the client's dissatisfaction with both the current experience and the CMS usability, a full retheme appears to be the stronger long-term direction. However, if budget is constrained, a phased backlog approach may be a more practical entry point.
+                </p>
+            </div>
+
+            <div class="option-grid">
+                <div class="option-card recommended">
+                    <h3>Option A — Full Retheme</h3>
+                    <div class="option-meta">
+                        <span class="badge badge-warning">Recommended Direction</span>
+                    </div>
+                    <p>A full retheme would redesign the site experience end-to-end so the brand, page hierarchy, project proof structure, conversion pathways, and CMS management model all move together.</p>
+                    <ul>
+                        <li>Best suited if the goal is a clearer repositioning and a meaningfully easier CMS experience.</li>
+                        <li>Allows design, IA, page structure, template logic, and component rules to be solved as one system.</li>
+                        <li>Creates the best opportunity to align the site with the inspiration references the client responded to.</li>
+                    </ul>
+                    <p><strong>Likely work areas:</strong> strategy alignment, sitemap refinement, page templates, design system, homepage, service pages, project templates, mobile navigation, CTA system, trust modules, CMS-friendly component structure, QA, and implementation support.</p>
+                    <p><strong>Main tradeoff:</strong> higher upfront cost and longer runway, but a better chance of resolving the structural constraints in one coordinated move.</p>
+                </div>
+
+                <div class="option-card">
+                    <h3>Option B — Incremental Backlog Rebuild</h3>
+                    <div class="option-meta">
+                        <span class="badge badge-good">Budget-Friendlier Entry</span>
+                    </div>
+                    <p>This path would convert the audit into a prioritised backlog of UX, design, and template improvements, then redesign and rebuild each area progressively over time.</p>
+                    <ul>
+                        <li>Best suited if the client needs to stage budget or reduce upfront commitment.</li>
+                        <li>Allows high-impact areas such as homepage, project pages, and navigation to be tackled first.</li>
+                        <li>Can start producing visible improvements sooner in selected areas.</li>
+                    </ul>
+                    <p><strong>Likely work areas:</strong> backlog definition, prioritisation workshops, page-by-page redesign, individual template updates, selective component cleanup, CMS simplification where feasible, staged QA, and phased rollout support.</p>
+                    <p><strong>Main tradeoff:</strong> lower upfront investment, but a higher risk of inconsistency, longer total delivery time across phases, and continued friction if the underlying component or CMS model is only partially addressed.</p>
+                </div>
+            </div>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Area</th>
+                        <th>Option A — Full Retheme</th>
+                        <th>Option B — Incremental Backlog Rebuild</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Strategic alignment</strong></td>
+                        <td>High. The full experience can be repositioned around clearer hierarchy, proof, and booking behaviour.</td>
+                        <td>Medium. Strong gains are possible, but they depend on how many phases are funded and completed.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Design consistency</strong></td>
+                        <td>High. The site can be unified under one design system and template approach.</td>
+                        <td>Medium to low. Risk of hybrid states while old and new patterns coexist.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CMS simplicity</strong></td>
+                        <td>High. This is the best opportunity to rebuild authoring around simpler modules and editing rules.</td>
+                        <td>Medium. Some pain can be reduced, but core structural issues may remain if only parts are reworked.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Budget profile</strong></td>
+                        <td>Higher upfront investment.</td>
+                        <td>Lower initial investment, easier to phase.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Time to first visible change</strong></td>
+                        <td>Longer, as design and structure are solved before rollout.</td>
+                        <td>Faster for individual areas, especially homepage and priority templates.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Risk of rework</strong></td>
+                        <td>Lower, if scope is agreed early.</td>
+                        <td>Higher, as decisions made in early phases may need revisiting later.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Best fit</strong></td>
+                        <td>When the current site is no longer serving the brand, users, or internal team effectively.</td>
+                        <td>When budget is constrained but there is appetite to improve over staged releases.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="cards-grid">
+                <div class="summary-card">
+                    <h4><span class="icon green"></span>When Option A Wins</h4>
+                    <ul>
+                        <li><strong>The current site is fundamentally misaligned</strong> with brand ambition and user needs.</li>
+                        <li><strong>CMS pain is a major business issue</strong> rather than a minor inconvenience.</li>
+                        <li><strong>The client wants a clear step change</strong> rather than gradual improvement.</li>
+                    </ul>
+                </div>
+                <div class="summary-card">
+                    <h4><span class="icon yellow"></span>When Option B Wins</h4>
+                    <ul>
+                        <li><strong>Budget needs to be staged</strong> across smaller commitments.</li>
+                        <li><strong>The client wants to prove value incrementally</strong> before committing to a larger rebuild.</li>
+                        <li><strong>There is enough tolerance</strong> for a period of mixed old and new patterns.</li>
+                    </ul>
+                </div>
+                <div class="summary-card">
+                    <h4><span class="icon red"></span>Recommended Position</h4>
+                    <ul>
+                        <li><strong>Primary recommendation:</strong> pursue a full retheme, as the issues appear structural as well as visual.</li>
+                        <li><strong>Fallback recommendation:</strong> use the audit as a staged backlog only if budget requires phasing, but keep the work aligned to a defined retheme target state.</li>
+                        <li><strong>Suggested compromise:</strong> scope the retheme fully first, then sequence delivery in phases if required.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h4>Important Note</h4>
+                <ul>
+                    <li><strong>These pathways are strategic planning options</strong> intended to support decision-making at audit stage.</li>
+                    <li><strong>Final scoping would depend on</strong> confirmed page count, design depth, CMS constraints, implementation ownership, and approval rounds.</li>
+                    <li><strong>If the client is leaning toward a retheme but budget is uncertain,</strong> the strongest next step is still to scope a target-state retheme and then decide whether to deliver it in one release or in phased tranches.</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabs.forEach((tab) => {
+            tab.addEventListener('click', () => {
+                const target = tab.getAttribute('data-tab');
+                tabs.forEach((item) => item.classList.remove('active'));
+                tabContents.forEach((item) => item.classList.remove('active'));
+                tab.classList.add('active');
+                document.getElementById(target).classList.add('active');
+            });
+        });
+
+        function filterFindings() {
+            const priority = document.getElementById('filter-priority').value;
+            const section = document.getElementById('filter-section').value;
+            const rows = document.querySelectorAll('#findings-table tbody tr');
+
+            rows.forEach((row) => {
+                const rowPriority = row.getAttribute('data-priority');
+                const rowSection = row.getAttribute('data-section');
+                const matchesPriority = priority === 'all' || rowPriority === priority;
+                const matchesSection = section === 'all' || rowSection === section;
+                row.style.display = matchesPriority && matchesSection ? '' : 'none';
+            });
+        }
+
+        document.getElementById('filter-priority').addEventListener('change', filterFindings);
+        document.getElementById('filter-section').addEventListener('change', filterFindings);
+    </script>
+</body>
+</html>
